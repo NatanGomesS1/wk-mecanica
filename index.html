@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>WK Mecânica em Geral · Vans e 4x4</title>
+  <meta name="description" content="WK Mecânica – Especializada em Vans e 4x4. Manutenção, revisão, suspensão, freios e diagnóstico eletrônico. Orçamento rápido e confiável.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --orange: #f97316;
+      --orange-dark: #c2560e;
+      --orange-glow: rgba(249,115,22,0.25);
+      --black: #0a0b0d;
+      --dark: #111318;
+      --dark2: #181c23;
+      --dark3: #1e232e;
+      --mid: #2a3040;
+      --line: rgba(255,255,255,0.07);
+      --text: #e2e6f0;
+      --muted: #8a93a8;
+      --white: #ffffff;
+      --green: #22c55e;
+      --green-dark: #15803d;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── UTILITY ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 5%; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(249,115,22,0.12); border: 1px solid rgba(249,115,22,0.35);
+      color: var(--orange); font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase;
+      padding: .35rem .9rem; border-radius: 4px;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1; text-transform: uppercase; color: var(--white);
+      margin: .6rem 0 .5rem;
+    }
+    .section-title span { color: var(--orange); }
+    .section-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse-orange {
+      0%, 100% { box-shadow: 0 0 0 0 var(--orange-glow); }
+      50%       { box-shadow: 0 0 0 14px rgba(249,115,22,0); }
+    }
+    @keyframes slide-x {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .anim { animation: fadeUp .7s ease both; }
+    .d1 { animation-delay: .1s; } .d2 { animation-delay: .22s; }
+    .d3 { animation-delay: .34s; } .d4 { animation-delay: .46s; }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed; bottom: 24px; right: 20px; z-index: 200;
+      background: var(--green); color: white;
+      width: 66px; height: 66px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; text-decoration: none;
+      box-shadow: 0 6px 24px rgba(34,197,94,0.45);
+      border: 3px solid rgba(255,255,255,.3);
+      animation: pulse-orange 2.5s infinite;
+      transition: transform .2s;
+    }
+    .wa-float:hover { transform: scale(1.07); }
+
+    /* ── HEADER ── */
+    .header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,11,13,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: .85rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem; flex-wrap: wrap;
+    }
+    .logo { display: flex; align-items: center; gap: .9rem; }
+    .logo-icon {
+      width: 48px; height: 48px; background: var(--orange);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; color: white; flex-shrink: 0;
+    }
+    .logo-text h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 1.5rem; line-height: 1;
+      color: white; text-transform: uppercase; letter-spacing: .04em;
+    }
+    .logo-text h1 span { color: var(--orange); }
+    .logo-text p { font-size: .75rem; color: var(--muted); margin-top: 1px; letter-spacing: .06em; text-transform: uppercase; }
+    .header-ctas { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; }
+    .btn-call {
+      background: transparent; border: 1.5px solid var(--orange);
+      color: var(--orange); padding: .55rem 1.1rem;
+      border-radius: 6px; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1rem; text-decoration: none;
+      display: flex; align-items: center; gap: 7px; letter-spacing: .04em;
+      transition: background .2s, color .2s;
+    }
+    .btn-call:hover { background: var(--orange); color: white; }
+    .btn-wa-sm {
+      background: var(--green); color: white; padding: .55rem 1.1rem;
+      border-radius: 6px; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1rem; text-decoration: none;
+      display: flex; align-items: center; gap: 7px; letter-spacing: .04em;
+      transition: background .2s;
+    }
+    .btn-wa-sm:hover { background: var(--green-dark); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: clamp(3rem, 8vw, 6rem) 5% clamp(3rem, 8vw, 5rem);
+      background: var(--dark);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 50%, rgba(249,115,22,.12) 0%, transparent 65%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f97316' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative; max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
+    }
+    .hero-eyebrow { margin-bottom: 1rem; }
+    .hero h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; text-transform: uppercase;
+      font-size: clamp(3rem, 8vw, 5.5rem); line-height: .95;
+      color: var(--white);
+    }
+    .hero h2 .line2 { color: var(--orange); display: block; }
+    .hero-desc { color: var(--muted); font-size: 1.15rem; line-height: 1.65; margin: 1.4rem 0 2rem; max-width: 520px; }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--orange); color: white;
+      padding: 1rem 2rem; border-radius: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 1.3rem; letter-spacing: .04em;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+      box-shadow: 0 6px 24px rgba(249,115,22,.35);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(249,115,22,.5); }
+    .btn-secondary {
+      background: rgba(255,255,255,.07); color: var(--white);
+      padding: 1rem 2rem; border-radius: 8px; border: 1px solid var(--line);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.3rem; letter-spacing: .04em;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+      transition: background .2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,.12); }
+    .hero-badge {
+      background: var(--dark2); border: 1px solid var(--line);
+      border-radius: 16px; padding: 1.5rem 1.8rem; text-align: center;
+      min-width: 160px; flex-shrink: 0;
+    }
+    .hero-badge .num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 3.5rem; color: var(--orange);
+      line-height: 1;
+    }
+    .hero-badge .label { font-size: .82rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: .3rem; }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--dark2); border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .trust-track {
+      display: flex; gap: 0;
+      width: max-content;
+      animation: slide-x 28s linear infinite;
+    }
+    .trust-track:hover { animation-play-state: paused; }
+    .trust-item {
+      display: flex; align-items: center; gap: 10px; white-space: nowrap;
+      padding: .9rem 2.5rem; border-right: 1px solid var(--line);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1rem; letter-spacing: .07em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .trust-item i { color: var(--orange); font-size: 1.1rem; }
+
+    /* ── ESPECIALIDADES ── */
+    .especialidades { padding: 5rem 5%; background: var(--black); }
+    .esp-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem;
+    }
+    .esp-card {
+      background: var(--dark); border: 1px solid var(--line);
+      border-radius: 16px; overflow: hidden; position: relative;
+      transition: border-color .25s, transform .25s;
+    }
+    .esp-card:hover { border-color: var(--orange); transform: translateY(-4px); }
+    .esp-header {
+      padding: 2rem 2rem 1.5rem;
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .esp-icon {
+      width: 56px; height: 56px; border-radius: 12px;
+      background: rgba(249,115,22,.15); border: 1px solid rgba(249,115,22,.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem; color: var(--orange); flex-shrink: 0;
+    }
+    .esp-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.6rem; color: white; text-transform: uppercase; }
+    .esp-subtitle { font-size: .85rem; color: var(--muted); }
+    .esp-body { padding: 1.5rem 2rem; }
+    .esp-list { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+    .esp-list li { display: flex; align-items: flex-start; gap: .7rem; font-size: 1rem; color: var(--text); }
+    .esp-list li::before { content: ''; width: 6px; height: 6px; background: var(--orange); border-radius: 50%; flex-shrink: 0; margin-top: .45rem; }
+    .esp-card .badge-esp {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      background: var(--orange); color: white;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: .78rem; letter-spacing: .1em;
+      text-transform: uppercase; padding: .25rem .7rem; border-radius: 4px;
+    }
+
+    /* ── SERVIÇOS ── */
+    .servicos { padding: 5rem 5%; background: var(--dark); }
+    .servicos-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1.2rem; margin-top: 3rem;
+    }
+    .s-card {
+      background: var(--dark2); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.6rem 1.4rem;
+      display: flex; flex-direction: column; gap: .7rem;
+      transition: border-color .2s, background .2s;
+    }
+    .s-card:hover { border-color: var(--orange); background: var(--dark3); }
+    .s-card i { font-size: 1.8rem; color: var(--orange); }
+    .s-card h4 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.15rem; color: white; text-transform: uppercase; }
+    .s-card p { font-size: .9rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── CTA ── */
+    .cta-band {
+      background: var(--orange); padding: 3.5rem 5%;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem;
+      position: relative; overflow: hidden;
+    }
+    .cta-band::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.06'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .cta-band h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: clamp(2rem, 5vw, 3.2rem); text-transform: uppercase; color: white; line-height: 1.05; position: relative; }
+    .cta-band p { color: rgba(255,255,255,.8); font-size: 1.1rem; position: relative; }
+    .cta-band .ctas { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; position: relative; }
+    .btn-cta-wa {
+      background: white; color: var(--orange);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+      font-size: 1.5rem; letter-spacing: .04em;
+      padding: 1rem 2.5rem; border-radius: 8px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.2);
+      transition: transform .2s;
+    }
+    .btn-cta-wa:hover { transform: translateY(-2px); }
+    .btn-cta-tel {
+      background: rgba(0,0,0,.15); color: white; border: 2px solid rgba(255,255,255,.5);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 1.4rem; letter-spacing: .04em;
+      padding: 1rem 2rem; border-radius: 8px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+      transition: background .2s;
+    }
+    .btn-cta-tel:hover { background: rgba(0,0,0,.25); }
+
+    /* ── MARCAS ── */
+    .marcas { padding: 5rem 5%; background: var(--black); }
+    .marcas-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1rem; margin-top: 2.5rem;
+    }
+    .marca-item {
+      background: var(--dark); border: 1px solid var(--line);
+      border-radius: 10px; padding: 1.2rem 1rem;
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+      transition: border-color .2s, color .2s;
+    }
+    .marca-item i { font-size: 1.8rem; }
+    .marca-item:hover { border-color: var(--orange); color: var(--white); }
+
+    /* ── AGENDAMENTO ── */
+    .agendar { padding: 5rem 5%; background: var(--dark); }
+    .agendar-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .agendar-info h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 2rem; text-transform: uppercase; color: white; margin: .5rem 0 1rem; }
+    .agendar-info .check-list { list-style: none; display: flex; flex-direction: column; gap: .8rem; margin: 1.5rem 0; }
+    .agendar-info .check-list li { display: flex; align-items: center; gap: .8rem; color: var(--text); }
+    .agendar-info .check-list li i { color: var(--orange); width: 16px; }
+    .form-card {
+      background: var(--dark2); border: 1px solid var(--line);
+      border-radius: 16px; padding: 2rem;
+    }
+    .form-card h4 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.4rem; text-transform: uppercase; color: white; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: .85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: .4rem; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; background: var(--dark3); border: 1px solid var(--line);
+      color: var(--text); padding: .75rem 1rem; border-radius: 8px;
+      font-family: 'Barlow', sans-serif; font-size: 1rem;
+      outline: none; transition: border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--orange); }
+    .form-group select option { background: var(--dark3); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .btn-form {
+      width: 100%; background: var(--green); color: white;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 1.3rem; letter-spacing: .05em;
+      border: none; padding: 1rem; border-radius: 8px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background .2s, transform .2s;
+    }
+    .btn-form:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    /* ── FAQ ── */
+    .faq { padding: 5rem 5%; background: var(--black); }
+    .faq-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: .8rem; }
+    .faq-item {
+      background: var(--dark); border: 1px solid var(--line);
+      border-radius: 10px; overflow: hidden;
+    }
+    .faq-q {
+      padding: 1.2rem 1.5rem; display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.15rem; text-transform: uppercase; color: var(--white);
+      gap: 1rem;
+    }
+    .faq-q i { color: var(--orange); flex-shrink: 0; transition: transform .25s; }
+    .faq-a {
+      max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s;
+      color: var(--muted); font-size: 1rem; line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 1.5rem 1.2rem; }
+    .faq-item.open .faq-q i { transform: rotate(45deg); }
+    .faq-item.open { border-color: rgba(249,115,22,.3); }
+
+    /* ── DEPOIMENTOS ── */
+    .depoimentos { padding: 5rem 5%; background: var(--dark); }
+    .dep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 2.5rem; }
+    .dep-card { background: var(--dark2); border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem; }
+    .dep-stars { color: #fbbf24; font-size: 1rem; margin-bottom: .8rem; }
+    .dep-text { color: var(--text); font-size: .98rem; line-height: 1.6; margin-bottom: 1rem; font-style: italic; }
+    .dep-author { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .95rem; text-transform: uppercase; color: var(--orange); letter-spacing: .05em; }
+    .dep-role { font-size: .82rem; color: var(--muted); }
+
+    /* ── CONTATO ── */
+    .contato { padding: 5rem 5%; background: var(--dark2); }
+    .contato-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 2.5rem; }
+    .contato-card {
+      background: var(--dark); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none; color: var(--text);
+      transition: border-color .2s, transform .2s;
+    }
+    .contato-card:hover { border-color: var(--orange); transform: translateY(-3px); }
+    .contato-card .ic {
+      width: 50px; height: 50px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; flex-shrink: 0;
+    }
+    .ic-wa { background: rgba(34,197,94,.15); color: var(--green); }
+    .ic-tel { background: rgba(249,115,22,.15); color: var(--orange); }
+    .ic-ig { background: rgba(214,72,159,.2); color: #d648a0; }
+    .ic-loc { background: rgba(96,165,250,.15); color: #60a5fa; }
+    .contato-card .info small { display: block; font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: .2rem; }
+    .contato-card .info strong { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--white); }
+
+    /* ── REGIÕES ── */
+    .regioes { padding: 3rem 5%; background: var(--black); border-top: 1px solid var(--line); }
+    .regioes h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.5rem; text-transform: uppercase; color: white; margin-bottom: 1.2rem; }
+    .regioes-tags { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .r-tag {
+      background: var(--dark); border: 1px solid var(--line);
+      color: var(--muted); padding: .4rem 1rem; border-radius: 20px;
+      font-size: .9rem; display: flex; align-items: center; gap: 5px;
+    }
+    .r-tag i { color: var(--orange); font-size: .8rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark2); border-top: 1px solid var(--line);
+      padding: 2.5rem 5%; text-align: center;
+    }
+    footer .foot-logo { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.8rem; text-transform: uppercase; color: white; margin-bottom: .4rem; }
+    footer .foot-logo span { color: var(--orange); }
+    footer p { color: var(--muted); font-size: .9rem; margin-bottom: 1rem; }
+    footer .foot-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; font-size: .9rem; }
+    footer .foot-links a { color: var(--muted); text-decoration: none; }
+    footer .foot-links a:hover { color: var(--orange); }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-badge { display: none; }
+      .esp-grid { grid-template-columns: 1fr; }
+      .agendar-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero h2 { font-size: 2.8rem; }
+      .btn-primary, .btn-secondary { font-size: 1.1rem; padding: .85rem 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5522999999999?text=Olá!%20Quero%20agendar%20um%20serviço%20na%20WK%20Mecânica." class="wa-float" target="_blank" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon"><i class="fas fa-wrench"></i></div>
+    <div class="logo-text">
+      <h1>WK <span>Mecânica</span></h1>
+      <p>Especializada em Vans &amp; 4x4</p>
+    </div>
+  </div>
+  <div class="header-ctas">
+    <a href="tel:5522999999999" class="btn-call"><i class="fas fa-phone-alt"></i> (22) 99999-9999</a>
+    <a href="https://wa.me/5522999999999?text=Olá!%20Quero%20um%20orçamento." class="btn-wa-sm" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow anim d1">
+        <span class="tag"><i class="fas fa-award"></i> +15 anos de experiência</span>
+      </div>
+      <h2 class="anim d2">
+        Mecânica<br>
+        <span class="line2">especializada</span>
+        em vans &amp; 4x4
+      </h2>
+      <p class="hero-desc anim d3">
+        Diagnóstico eletrônico, manutenção preventiva e corretiva, suspensão, freios, motor e câmbio. Sua van ou 4x4 nas mãos de quem entende.
+      </p>
+      <div class="hero-ctas anim d4">
+        <a href="https://wa.me/5522999999999?text=Olá!%20Quero%20agendar%20um%20serviço." class="btn-primary" target="_blank">
+          <i class="fab fa-whatsapp"></i> AGENDAR VIA WHATSAPP
+        </a>
+        <a href="#agendar" class="btn-secondary">
+          <i class="fas fa-calendar-check"></i> Pré-agendar online
+        </a>
+      </div>
+    </div>
+    <div class="hero-badge anim d3">
+      <div class="num">4x4</div>
+      <div class="label">Especialista<br>Certificado</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-track">
+    <!-- duplicado para loop infinito -->
+    <div class="trust-item"><i class="fas fa-check-circle"></i> Diagnóstico Eletrônico</div>
+    <div class="trust-item"><i class="fas fa-check-circle"></i> Orçamento Grátis</div>
+    <div class="trust-item"><i class="fas fa-check-circle"></i> Garantia no Serviço</div>
+    <div class="trust-item"><i class="fas fa-check-circle"></i> Especialistas em Vans</div>
+    <div class="trust-item"><i class="fas fa-check-circle"></i> Especialistas em 4x4</div>
+    <div class="trust-item"><i class="fas fa-check-circle"></i> +15 anos no mercado</div>
+    <div class="trust-item"><i class="fas fa-check-circle"></i> Peças originais e alternativas</div>
+    <div class="trust-item"><i class="fas fa-check-circle"></i> Atendimento rápido</div>
+    <div class="trust-item"><i class="fas fa-check-circle"></i> Diagnóstico Eletrônico</div>
+    <div class="trust-item"><i class="fas fa-check-circle"></i> Orçamento Grátis</div>
+    <div class="trust-item"><i class="fas fa-check-circle"></i> Garantia no Serviço</div>
+    <div class="trust-item"><i class="fas fa-check-circle"></i> Especialistas em Vans</div>
+    <div class="trust-item"><i class="fas fa-check-circle"></i> Especialistas em 4x4</div>
+    <div class="trust-item"><i class="fas fa-check-circle"></i> +15 anos no mercado</div>
+    <div class="trust-item"><i class="fas fa-check-circle"></i> Peças originais e alternativas</div>
+    <div class="trust-item"><i class="fas fa-check-circle"></i> Atendimento rápido</div>
+  </div>
+</div>
+
+<!-- ESPECIALIDADES -->
+<section class="especialidades">
+  <div class="container">
+    <span class="tag"><i class="fas fa-star"></i> Nosso diferencial</span>
+    <h2 class="section-title">Duas <span>especialidades,</span><br>um só lugar</h2>
+    <p class="section-sub">Atendemos vans de passageiros e carga, e veículos 4x4 com toda a complexidade que exigem.</p>
+
+    <div class="esp-grid">
+      <!-- VANS -->
+      <div class="esp-card">
+        <div class="badge-esp">Furgões &amp; Passageiros</div>
+        <div class="esp-header">
+          <div class="esp-icon"><i class="fas fa-shuttle-van"></i></div>
+          <div>
+            <div class="esp-title">Vans</div>
+            <div class="esp-subtitle">Sprinter · Master · Transit · Daily</div>
+          </div>
+        </div>
+        <div class="esp-body">
+          <ul class="esp-list">
+            <li>Manutenção preventiva e revisão completa</li>
+            <li>Sistema de freios, embreagem e câmbio</li>
+            <li>Injeção eletrônica e diagnóstico por scanner</li>
+            <li>Motor turbo diesel – overhaul e retífica</li>
+            <li>Suspensão dianteira e traseira</li>
+            <li>Ar-condicionado e elétrica geral</li>
+            <li>Atendimento a frotas com contrato</li>
+          </ul>
+        </div>
+      </div>
+      <!-- 4x4 -->
+      <div class="esp-card">
+        <div class="badge-esp">Off-Road &amp; Trilha</div>
+        <div class="esp-header">
+          <div class="esp-icon"><i class="fas fa-truck-monster"></i></div>
+          <div>
+            <div class="esp-title">4x4</div>
+            <div class="esp-subtitle">Ranger · Hilux · Jimny · Amarok · Toro</div>
+          </div>
+        </div>
+        <div class="esp-body">
+          <ul class="esp-list">
+            <li>Caixa de redução e transferência 4WD</li>
+            <li>Tração, diferencial e cubos de roda</li>
+            <li>Suspensão a ar e levantamento de trem de força</li>
+            <li>Revisão pós-trilha e limpeza de barro</li>
+            <li>Diagnóstico de modos off-road e tração</li>
+            <li>Freios ABS e EBD em terrenos críticos</li>
+            <li>Preparação e acessórios para trilha</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="servicos">
+  <div class="container">
+    <span class="tag"><i class="fas fa-tools"></i> O que fazemos</span>
+    <h2 class="section-title">Serviços <span>completos</span></h2>
+    <div class="servicos-grid">
+      <div class="s-card"><i class="fas fa-search"></i><h4>Diagnóstico Eletrônico</h4><p>Scanner profissional em todas as centrais do veículo.</p></div>
+      <div class="s-card"><i class="fas fa-oil-can"></i><h4>Troca de Óleo &amp; Filtros</h4><p>Motor, câmbio, diferencial e filtro de ar e combustível.</p></div>
+      <div class="s-card"><i class="fas fa-car-crash"></i><h4>Freios &amp; ABS</h4><p>Pastilhas, discos, fluido e sistema ABS / EBD.</p></div>
+      <div class="s-card"><i class="fas fa-cogs"></i><h4>Motor &amp; Câmbio</h4><p>Revisão, retífica, overhaul e troca de peças internas.</p></div>
+      <div class="s-card"><i class="fas fa-arrows-alt-v"></i><h4>Suspensão</h4><p>Amortecedores, molas, buchas e geometria a laser.</p></div>
+      <div class="s-card"><i class="fas fa-bolt"></i><h4>Elétrica Automotiva</h4><p>Bateria, alternador, motor de arranque e chicote.</p></div>
+      <div class="s-card"><i class="fas fa-wind"></i><h4>Ar-Condicionado</h4><p>Higienização, recarga de gás e troca de compressor.</p></div>
+      <div class="s-card"><i class="fas fa-tachometer-alt"></i><h4>Injeção Eletrônica</h4><p>Limpeza de bicos, mapeamento e reset de erros.</p></div>
+      <div class="s-card"><i class="fas fa-road"></i><h4>Revisão de Frotas</h4><p>Contratos mensais com laudo e relatório por veículo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <h3>Seu veículo merece<br>cuidado especializado</h3>
+  <p>Atendemos vans de turismo, transporte escolar, carga e 4x4 de trilha ou uso diário.</p>
+  <div class="ctas">
+    <a href="https://wa.me/5522999999999?text=Olá!%20Quero%20um%20orçamento%20na%20WK%20Mecânica." class="btn-cta-wa" target="_blank">
+      <i class="fab fa-whatsapp"></i> SOLICITAR ORÇAMENTO
+    </a>
+    <a href="tel:5522999999999" class="btn-cta-tel">
+      <i class="fas fa-phone-alt"></i> (22) 99999-9999
+    </a>
+  </div>
+</div>
+
+<!-- MARCAS ATENDIDAS -->
+<section class="marcas">
+  <div class="container">
+    <span class="tag"><i class="fas fa-car"></i> Marcas atendidas</span>
+    <h2 class="section-title">Trabalhamos com <span>todas as marcas</span></h2>
+    <div class="marcas-grid">
+      <div class="marca-item"><i class="fas fa-shuttle-van"></i>Sprinter</div>
+      <div class="marca-item"><i class="fas fa-shuttle-van"></i>Master</div>
+      <div class="marca-item"><i class="fas fa-shuttle-van"></i>Transit</div>
+      <div class="marca-item"><i class="fas fa-shuttle-van"></i>Ducato</div>
+      <div class="marca-item"><i class="fas fa-shuttle-van"></i>Daily</div>
+      <div class="marca-item"><i class="fas fa-truck-pickup"></i>Hilux</div>
+      <div class="marca-item"><i class="fas fa-truck-pickup"></i>Ranger</div>
+      <div class="marca-item"><i class="fas fa-truck-pickup"></i>Amarok</div>
+      <div class="marca-item"><i class="fas fa-truck-pickup"></i>Toro</div>
+      <div class="marca-item"><i class="fas fa-truck-pickup"></i>Jimny</div>
+      <div class="marca-item"><i class="fas fa-truck-pickup"></i>Pajero</div>
+      <div class="marca-item"><i class="fas fa-plus"></i>Outras</div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAR ONLINE -->
+<section class="agendar" id="agendar">
+  <div class="container">
+    <div class="agendar-inner">
+      <div class="agendar-info">
+        <span class="tag"><i class="fas fa-calendar-check"></i> Pré-agendamento</span>
+        <h3>Agende seu serviço sem sair de casa</h3>
+        <p class="section-sub">Preencha o formulário e nossa equipe entra em contato para confirmar o melhor horário para você.</p>
+        <ul class="check-list">
+          <li><i class="fas fa-check"></i> Resposta em até 1 hora no horário comercial</li>
+          <li><i class="fas fa-check"></i> Orçamento prévio antes de levar o veículo</li>
+          <li><i class="fas fa-check"></i> Atendimento personalizado para frotas</li>
+          <li><i class="fas fa-check"></i> Possibilidade de busca e entrega (consulte)</li>
+        </ul>
+      </div>
+      <div class="form-card">
+        <h4><i class="fas fa-tools" style="color:var(--orange)"></i> Pré-agendar serviço</h4>
+        <div class="form-group">
+          <label>Seu nome</label>
+          <input type="text" id="f-nome" placeholder="Ex.: João Silva">
+        </div>
+        <div class="form-group">
+          <label>WhatsApp / Telefone</label>
+          <input type="tel" id="f-tel" placeholder="(22) 99999-9999">
+        </div>
+        <div class="form-group">
+          <label>Tipo de veículo</label>
+          <select id="f-tipo">
+            <option value="">Selecione...</option>
+            <option>Van de passeio / turismo</option>
+            <option>Van escolar</option>
+            <option>Van de carga</option>
+            <option>Pickup 4x4</option>
+            <option>SUV 4x4</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Modelo do veículo</label>
+          <input type="text" id="f-modelo" placeholder="Ex.: Sprinter 2.2 CDI 2019">
+        </div>
+        <div class="form-group">
+          <label>Descreva o problema ou serviço desejado</label>
+          <textarea id="f-desc" placeholder="Ex.: Barulho na suspensão, revisão dos 50.000 km..."></textarea>
+        </div>
+        <button class="btn-form" onclick="enviarWhatsApp()">
+          <i class="fab fa-whatsapp"></i> ENVIAR VIA WHATSAPP
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <span class="tag"><i class="fas fa-question-circle"></i> Dúvidas frequentes</span>
+    <h2 class="section-title">Perguntas <span>frequentes</span></h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Vocês atendem van de turismo e escolar?<i class="fas fa-plus"></i></div>
+        <div class="faq-a">Sim! Atendemos todos os tipos de vans — de turismo, escolar, executiva e de carga. Temos experiência com Sprinter, Master, Transit, Daily e outros modelos.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Fazem atendimento a frotas?<i class="fas fa-plus"></i></div>
+        <div class="faq-a">Sim. Temos contratos de manutenção preventiva para frotas de vans e veículos 4x4. Entre em contato para conhecer os planos e condições especiais.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">O orçamento é realmente gratuito?<i class="fas fa-plus"></i></div>
+        <div class="faq-a">Sim, o orçamento é 100% gratuito e sem compromisso. Você leva o veículo, fazemos o diagnóstico e passamos o orçamento. Você decide se quer prosseguir.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Usam peças originais ou alternativas?<i class="fas fa-plus"></i></div>
+        <div class="faq-a">Trabalhamos com ambas as opções. Sempre informamos a procedência e garantia de cada peça antes de instalar, deixando a escolha para o cliente.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Fazem busca e entrega do veículo?<i class="fas fa-plus"></i></div>
+        <div class="faq-a">Em alguns casos sim, especialmente para clientes de frota. Consulte disponibilidade e área de atendimento pelo WhatsApp.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Qual a garantia dos serviços?<i class="fas fa-plus"></i></div>
+        <div class="faq-a">Todos os serviços possuem garantia. O prazo varia conforme o tipo de serviço e peça utilizada. Informamos antes de fechar o orçamento.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoimentos">
+  <div class="container">
+    <span class="tag"><i class="fas fa-star"></i> Quem aprova</span>
+    <h2 class="section-title">O que nossos <span>clientes</span> dizem</h2>
+    <div class="dep-grid">
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Minha Sprinter apresentava falha no turbo diesel. Diagnosticaram em horas e resolveram sem enrolar. Frota sempre aqui agora."</p>
+        <div class="dep-author">— Ricardo M.</div>
+        <div class="dep-role">Transportadora · Frota de 8 vans</div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Levei minha Hilux após trilha pesada, suspensão destruída. Saiu perfeita, com garantia. Equipe super técnica e honesta."</p>
+        <div class="dep-author">— Felipe A.</div>
+        <div class="dep-role">Entusiasta off-road</div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Tenho van escolar há 10 anos. A WK cuida de toda manutenção preventiva. Nunca fiquei na mão com alunos a bordo."</p>
+        <div class="dep-author">— Sônia P.</div>
+        <div class="dep-role">Van escolar · Rio das Ostras</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato">
+  <div class="container">
+    <span class="tag"><i class="fas fa-phone-alt"></i> Fale conosco</span>
+    <h2 class="section-title">Entre em <span>contato</span></h2>
+    <div class="contato-grid">
+      <a href="https://wa.me/5522999999999" class="contato-card" target="_blank">
+        <div class="ic ic-wa"><i class="fab fa-whatsapp"></i></div>
+        <div class="info"><small>WhatsApp</small><strong>(22) 99999-9999</strong></div>
+      </a>
+      <a href="https://wa.me/5522988888888" class="contato-card" target="_blank">
+        <div class="ic ic-wa"><i class="fab fa-whatsapp"></i></div>
+        <div class="info"><small>WhatsApp 2</small><strong>(22) 98888-8888</strong></div>
+      </a>
+      <a href="tel:5522999999999" class="contato-card">
+        <div class="ic ic-tel"><i class="fas fa-phone-alt"></i></div>
+        <div class="info"><small>Telefone / Ligação</small><strong>(22) 99999-9999</strong></div>
+      </a>
+      <a href="https://www.instagram.com/wkmecanica" class="contato-card" target="_blank">
+        <div class="ic ic-ig"><i class="fab fa-instagram"></i></div>
+        <div class="info"><small>Instagram</small><strong>@wkmecanica</strong></div>
+      </a>
+      <div class="contato-card" style="cursor:default">
+        <div class="ic ic-loc"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="info"><small>Localização</small><strong>Rio das Ostras · RJ</strong></div>
+      </div>
+      <div class="contato-card" style="cursor:default">
+        <div class="ic ic-tel"><i class="fas fa-clock"></i></div>
+        <div class="info"><small>Horário</small><strong>Seg–Sex 8h–18h · Sáb 8h–13h</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGIÕES -->
+<div class="regioes">
+  <div class="container">
+    <h3>📍 Regiões atendidas</h3>
+    <div class="regioes-tags">
+      <span class="r-tag"><i class="fas fa-map-pin"></i>Rio das Ostras</span>
+      <span class="r-tag"><i class="fas fa-map-pin"></i>Macaé</span>
+      <span class="r-tag"><i class="fas fa-map-pin"></i>Campos dos Goytacazes</span>
+      <span class="r-tag"><i class="fas fa-map-pin"></i>Cabo Frio</span>
+      <span class="r-tag"><i class="fas fa-map-pin"></i>Búzios</span>
+      <span class="r-tag"><i class="fas fa-map-pin"></i>Casimiro de Abreu</span>
+      <span class="r-tag"><i class="fas fa-map-pin"></i>Nova Friburgo</span>
+      <span class="r-tag"><i class="fas fa-map-pin"></i>Região Serrana</span>
+      <span class="r-tag"><i class="fas fa-map-pin"></i>Interior do RJ</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">WK <span>Mecânica</span></div>
+  <p>Especializada em Vans e 4x4 · Rio das Ostras · RJ</p>
+  <div class="foot-links">
+    <a href="tel:5522999999999">(22) 99999-9999</a>
+    <a href="https://wa.me/5522999999999" target="_blank">WhatsApp</a>
+    <a href="https://instagram.com/wkmecanica" target="_blank">Instagram</a>
+  </div>
+  <p style="margin-top:1.5rem; font-size:.8rem;">© 2025 WK Mecânica em Geral – Sua van e 4x4 em boas mãos.</p>
+</footer>
+
+<script>
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Formulário → WhatsApp
+  function enviarWhatsApp() {
+    const nome   = document.getElementById('f-nome').value.trim();
+    const tel    = document.getElementById('f-tel').value.trim();
+    const tipo   = document.getElementById('f-tipo').value;
+    const modelo = document.getElementById('f-modelo').value.trim();
+    const desc   = document.getElementById('f-desc').value.trim();
+
+    if (!nome || !tel) {
+      alert('Por favor, preencha pelo menos seu nome e telefone.');
+      return;
+    }
+
+    const msg = `Olá! Quero pré-agendar um serviço na WK Mecânica.\n\n`
+      + `👤 Nome: ${nome}\n`
+      + `📱 Contato: ${tel}\n`
+      + `🚗 Tipo: ${tipo || 'Não informado'}\n`
+      + `🔧 Modelo: ${modelo || 'Não informado'}\n`
+      + `📋 Serviço/problema: ${desc || 'Não informado'}`;
+
+    window.open('https://wa.me/5522999999999?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  // Intersection Observer para animações ao rolar
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = 'fadeUp .6s ease both';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.s-card, .dep-card, .contato-card, .marca-item, .esp-card').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
